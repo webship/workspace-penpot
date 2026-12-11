@@ -1,0 +1,14 @@
+{
+  "--install --add-users` from a sites folder (dev, test, sandboxes, demos):": "--install --add-users` من مجلد مواقع (dev وtest وsandboxes وdemos):",
+  ".ddev.site, its mail caught at https://": ".ddev.site، ويُلتقط بريده على https://",
+  ".ddev.site:8026; Penpot builds on DDEV only for now (`--runtime ddev`).": ".ddev.site:8026؛ يُبنى Penpot على DDEV فقط حاليًا (`--runtime ddev`).",
+  "\"` runs the backend's own tool (manage.py: create-profile, update-profile, delete-profile, search-profile) in its container,": "\"` يشغّل أداة الواجهة الخلفية الخاصة (manage.py: create-profile، update-profile، delete-profile، search-profile) في حاويتها،",
+  "` says what the site is and lists its accounts; `--run \"": "` يبيّن ماهية الموقع ويسرد حساباته؛ و`--run \"",
+  "` sets up webship-js with the Penpot step pack; `--run` runs the suite.": "` يُعدّ webship-js مع حزمة خطوات Penpot؛ و`--run` يشغّل مجموعة الاختبارات.",
+  "`bash cmd-penpot-project.sh": "`bash cmd-penpot-project.sh",
+  "`bash cmd-tools-penpot-cli.sh": "`bash cmd-tools-penpot-cli.sh",
+  "`bash cmd-tools-testing.sh": "`bash cmd-tools-testing.sh",
+  "at https://": "على https://",
+  "Penpot": "Penpot",
+  "A builder for Penpot design and prototyping sites (from the publisher's images, with default accounts in a team and sample content), and the backend's tool": "منشئ لمواقع التصميم والنماذج الأولية Penpot (من صور الناشر، مع حسابات افتراضية في فريق ومحتوى عينة)، وأداة الواجهة الخلفية"
+}

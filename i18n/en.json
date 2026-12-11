@@ -1,0 +1,12 @@
+[
+  "--install --add-users` from a sites folder (dev, test, sandboxes, demos):",
+  ".ddev.site, its mail caught at https://",
+  ".ddev.site:8026; Penpot builds on DDEV only for now (`--runtime ddev`).",
+  "\"` runs the backend's own tool (manage.py: create-profile, update-profile, delete-profile, search-profile) in its container,",
+  "` says what the site is and lists its accounts; `--run \"",
+  "` sets up webship-js with the Penpot step pack; `--run` runs the suite.",
+  "`bash cmd-penpot-project.sh",
+  "`bash cmd-tools-penpot-cli.sh",
+  "`bash cmd-tools-testing.sh",
+  "at https://"
+]
