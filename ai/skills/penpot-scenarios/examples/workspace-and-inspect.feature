@@ -5,7 +5,7 @@ Feature: A board and a rectangle, their values and their Inspect panels
 
   Background:
     Given there is a new file "Webship test file" in the project "Webship test project"
-    And I am a logged in user with the "editor" user
+    And I am a logged in user with the "designer" user
     And I open the file "Webship test file"
 
   Scenario: A board sized, a rectangle in it with a stroke, read in the Inspect tab

@@ -5,11 +5,11 @@ parser.add_argument('PROJECT_NAME',
                     help='The name of the Penpot project in this folder.')
 parser.add_argument('-r', '--run',
                     default="_none_",
-                    help='Run the backend\'s own tool (manage.py) with these arguments, in its container. Example: --run "search-profile -e editor@example.com"')
+                    help='Run the backend\'s own tool (manage.py) with these arguments, in its container. Example: --run "search-profile -e designer@example.com"')
 parser.add_argument('-a', '--add-users',
                     action='store_true',
                     default=False,
-                    help='Make the default accounts (owner, admin, editor, viewer) and their team, or give them back their names, passwords and roles.')
+                    help='Make the default accounts (owner, admin, designer, developer) and their team, or give them back their names, passwords and roles.')
 parser.add_argument('-c', '--cancel-users',
                     action='store_true',
                     default=False,

@@ -43,7 +43,7 @@ export function assistantContext(): string {
     '`bash cmd-penpot-project.sh <name> --install --add-users` from a sites folder (dev, test, sandboxes, demos):',
     'the publisher\'s images (2.19.4 by default, `--penpot-version`) of its frontend, backend and exporter, with PostgreSQL and Valkey, as services of a generic project in containers,',
     'at https://<name>.ddev.site, its mail caught at https://<name>.ddev.site:8026; Penpot builds on DDEV only for now (`--runtime ddev`).',
-    '`--install` makes the workspace account an account of the site, `--add-users` adds the default accounts in the team "Design team" (owner, admin: the members and their invitations, editor: the projects and the files, viewer: reads, comments, inspects), each @example.com;',
+    '`--install` makes the workspace account an account of the site, `--add-users` adds the default accounts in the team "Design team" (owner, admin: the members and their invitations, designer: the projects and the files, developer: reads, comments, inspects), each @example.com;',
     '`--sample-content` adds the projects (Website redesign with Homepage and Pricing page, Brand with the shared library Style guide), the team\'s draft and the comment the step pack is tested on.',
     '`bash cmd-tools-penpot-cli.sh <name>` says what the site is and lists its accounts; `--run "<arguments>"` runs the backend\'s own tool (manage.py: create-profile, update-profile, delete-profile, search-profile) in its container,',
     '`--sample-content` adds the sample content later, `--tidy` removes the test content a stopped run left, `--add-users` and `--cancel-users` manage the default accounts.',

@@ -38,7 +38,7 @@ bash cmd-tools-testing.sh <site> --run --path tests/features/site.feature
 
 The testing setup adds the pack to `package.json`, its step definitions to `cucumber.js`, the mail catcher
 (`mailUrl`), the account that prepares and removes test content (`manager`, the `owner`), the team the scenarios
-work in (`team`, "Design team"), the users registry (`owner`, `admin`, `editor`, `viewer`) and the tags that keep
+work in (`team`, "Design team"), the users registry (`owner`, `admin`, `designer`, `developer`) and the tags that keep
 the assertions that must fail out of a normal run, and places `tests/features/site.feature`. Run again, it adds what
 is missing and keeps what you changed.
 
@@ -63,7 +63,7 @@ built with `--install --add-users --sample-content`.
 Feature: The values of a selection
   Scenario: A board drawn and sized, a rectangle in it
     Given there is a new file "Webship test file" in the project "Webship test project"
-    And I am a logged in user with the "editor" user
+    And I am a logged in user with the "designer" user
     When I open the file "Webship test file"
     And I draw a "Board" on the canvas
     And I set the design value "Width" to "300"
