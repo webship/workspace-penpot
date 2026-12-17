@@ -58,7 +58,7 @@ again after one second.
 
 ```bash
 bash cmd-tools-penpot-cli.sh mysite                                              # what the site is: release, addresses, accounts
-bash cmd-tools-penpot-cli.sh mysite --run "search-profile -e editor@example.com"  # the backend's own tool (manage.py), in its container
+bash cmd-tools-penpot-cli.sh mysite --run "search-profile -e designer@example.com"  # the backend's own tool (manage.py), in its container
 bash cmd-tools-penpot-cli.sh mysite --sample-content                             # the sample content, where it is missing
 bash cmd-tools-penpot-cli.sh mysite --tidy                                       # remove the test content a stopped run left ("Webship test …")
 bash cmd-tools-penpot-cli.sh mysite --add-users                                  # the default accounts, their team and their roles
@@ -75,8 +75,8 @@ The row's Tests menu on the dashboard offers the test users of a site this plugi
 | --- | --- | --- |
 | `owner` | `owner@example.com` | Owner: everything of the team, its members and its settings |
 | `admin` | `admin@example.com` | Admin: the projects and the files, the members and their invitations |
-| `editor` | `editor@example.com` | Editor: the projects and the files |
-| `viewer` | `viewer@example.com` | Viewer: reads the files, comments on them and inspects them |
+| `designer` | `designer@example.com` | Editor: the projects and the files |
+| `developer` | `developer@example.com` | Viewer: reads the files, comments on them and inspects them |
 
 Each account has the password of the workspace's other default lists and logs in with its address.
 

@@ -23,8 +23,8 @@ Feature: The site answers, its login works and its accounts log in
       | account |
       | owner   |
       | admin   |
-      | editor  |
-      | viewer  |
+      | designer |
+      | developer |
 
   Scenario: Each account is in the team in its role
     Given I am a logged in user with the "owner" user
@@ -32,11 +32,11 @@ Feature: The site answers, its login works and its accounts log in
     Then the page heading should be "Projects"
     And the member "owner" should have the role "Owner"
     And the member "admin" should have the role "Admin"
-    And the member "editor" should have the role "Editor"
-    And the member "viewer" should have the role "Viewer"
-    Given I am a logged in user with the "viewer" user
+    And the member "designer" should have the role "Editor"
+    And the member "developer" should have the role "Viewer"
+    Given I am a logged in user with the "developer" user
     When I open the team "Design team"
     Then the page should not offer the button "+ New project"
-    Given I am a logged in user with the "editor" user
+    Given I am a logged in user with the "designer" user
     When I open the team "Design team"
     Then the page should offer the button "+ New project"

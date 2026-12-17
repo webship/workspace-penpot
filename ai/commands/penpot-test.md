@@ -38,7 +38,7 @@ bash cmd-tools-testing.sh <site>
 ```
 
 It adds webship-js, the Penpot step pack, the mail catcher, the account that prepares and removes test content, the
-team the scenarios work in, the users registry (`owner`, `admin`, `editor`, `viewer`) and
+team the scenarios work in, the users registry (`owner`, `admin`, `designer`, `developer`) and
 `tests/features/site.feature`. A project that has `cucumber.js` already keeps it; the setup adds only what is missing.
 
 ## 3. Match every step

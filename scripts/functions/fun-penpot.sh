@@ -40,7 +40,7 @@ readonly PENPOT_FILES='penpot';
 # Accounts are configuration, made once on the site; a test suite never creates or deletes one. The workspace account
 # the builder makes with --install is an account of its own and is not in this list.
 function set_penpot_users() {
-  users=(owner admin editor viewer);
+  users=(owner admin designer developer);
   local user ;
   for user in "${users[@]}" ; do
     printf -v "user_${user}_name" '%s' "${user}" ;
@@ -49,6 +49,8 @@ function set_penpot_users() {
     printf -v "user_${user}_role" '%s' "${user}" ;
     printf -v "user_${user}_fullname" '%s' "${user^} Test" ;
   done
+  user_designer_role='editor' ; # its role on the platform
+  user_developer_role='viewer' ; # its role on the platform
 }
 
 # The runtime of the project in this folder, or of a new build (--runtime, else the workspace's setting, else DDEV).

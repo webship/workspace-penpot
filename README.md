@@ -1,5 +1,9 @@
 # @webship.co/workspace-penpot
 
+<!-- links:start -->
+**Links:** [npm](https://www.npmjs.com/package/@webship.co/workspace-penpot) · [GitHub](https://github.com/webship/workspace-penpot) · [Issues](https://github.com/webship/workspace-penpot/issues) · [Releases](https://github.com/webship/workspace-penpot/releases) · [Docs](https://webship.co/docs/webship-workspace/1.0.x/plugins/penpot) · [Webship Workspace](https://webship.co/docs/webship-workspace/1.0.x)
+<!-- links:end -->
+
 Penpot, the open-source design and prototyping platform, for the [Webship Workspace](https://github.com/webship/workspace)
 dashboard: a builder that makes a real Penpot site in containers, from the publisher's images (its frontend, backend
 and exporter, with PostgreSQL and Valkey), its mail sent to the project's mail catcher; a tool that runs the backend's
@@ -16,7 +20,7 @@ It is made from the platform plugins of the workspace (the reference, `@webship.
 platforms with services of their own). Every call it makes to the containers is a plain verb of the container tool
 (`config`, `start`, `exec`, `describe`, `launch`, `logs`), the way the workspace's own builders call it.
 
-## Use it
+## Install
 
 ```bash
 cd ~/workspace
@@ -25,6 +29,8 @@ bash core/scripts/plugins.sh --activate penpot --with-needs                     
 bash core/scripts/plugins.sh --install penpot                                      # commands, functions, args, AI items
 bash core/scripts/plugins.sh --configure penpot                                    # nothing to configure: it has no settings file
 ```
+
+Or the same steps with the core's command line, from the workspace: `webship-workspace plugin require penpot --with-needs`, then `plugin activate`, `plugin install` (and `plugin configure`) with the same name.
 
 The same four steps are buttons on the dashboard's **Settings → Plugins** page. `--install` is idempotent.
 `--uninstall` removes what it placed; an AI item you edited stays. `--remove penpot` then takes the package out of
@@ -110,6 +116,19 @@ with a PostgreSQL and a Valkey of their own. The plugin keeps the shape of the r
 No public domain, no hosted service and no account anywhere: the site answers at `https://<name>.ddev.site` through
 the container tool's router. Only the open-source edition, self-hosted.
 
+## Users and roles
+
+The accounts the plugin makes on a site, the ones a scenario signs in as, each with a real role of Penpot (the build makes them with its own tools).
+
+| User | Role in Penpot | What they can do |
+| --- | --- | --- |
+| `owner` | team Owner | Everything of the team: roles, ownership, deletion |
+| `admin` | team Admin | Invites members, team settings, changes roles (not owners) |
+| `designer` | team Editor | Creates, edits and manages files and libraries |
+| `developer` | team Viewer | Views, comments and inspects files (code), changes nothing |
+
+Roles as Penpot documents them: https://help.penpot.app/user-guide/teams/
+
 ## The commands
 
 Run them from a sites folder. `--help` is safe on both.
@@ -166,7 +185,7 @@ Penpot builds on DDEV only for now: its stack is not on the other runtimes yet (
 
 ```bash
 bash cmd-tools-penpot-cli.sh mysite                                              # what the site is: release, addresses, accounts
-bash cmd-tools-penpot-cli.sh mysite --run "search-profile -e editor@example.com"  # the backend's own tool, in its container
+bash cmd-tools-penpot-cli.sh mysite --run "search-profile -e designer@example.com"  # the backend's own tool, in its container
 bash cmd-tools-penpot-cli.sh mysite --sample-content                             # the sample content, where it is missing
 bash cmd-tools-penpot-cli.sh mysite --tidy                                       # remove the test content a stopped run left ("Webship test …")
 bash cmd-tools-penpot-cli.sh mysite --add-users                                  # the default accounts, their team and their roles
@@ -184,11 +203,11 @@ a site in place.
 | --- | --- | --- | --- |
 | `owner` | `owner@example.com` | Owner: everything of the team, its members and its settings | `owner` |
 | `admin` | `admin@example.com` | Admin: the projects and the files, the members and their invitations | `admin` |
-| `editor` | `editor@example.com` | Editor: the projects and the files | `editor` |
-| `viewer` | `viewer@example.com` | Viewer: reads the files, comments on them and inspects them | `viewer` |
+| `designer` | `designer@example.com` | Editor: the projects and the files | `designer` |
+| `developer` | `developer@example.com` | Viewer: reads the files, comments on them and inspects them | `developer` |
 
 Each account has the password of the workspace's other default lists and logs in with its address; their names are
-"Owner Test", "Admin Test", "Editor Test" and "Viewer Test". They are made with the backend's own tool, the accounts
+"Owner Test", "Admin Test", "Designer Test" and "Developer Test". They are made with the backend's own tool, the accounts
 on its input (never on a command line or in a file); an account that is there already gets its name and its password
 back, and its role in the team. Each has seen the onboarding and the release notes of the release; each but `admin`
 has answered the questionnaire of a new account (the step pack walks `admin`'s without sending it: answers once sent
@@ -228,7 +247,7 @@ area):
 Feature: The workspace
   Scenario: A board drawn and sized, a rectangle in it, read in the Inspect tab
     Given there is a new file "Webship test file" in the project "Webship test project"
-    And I am a logged in user with the "editor" user
+    And I am a logged in user with the "designer" user
     When I open the file "Webship test file"
     And I draw a "Board" on the canvas
     And I set the design value "Width" to "300"

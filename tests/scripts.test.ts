@@ -78,11 +78,11 @@ test('the default accounts are the owner, an admin, an editor and a viewer of th
   const r = bash('set_penpot_users ; for u in "${users[@]}" ; do n="user_${u}_name" ; m="user_${u}_mail" ; p="user_${u}_password" ; g="user_${u}_role" ; f="user_${u}_fullname" ; echo "${!n}|${!m}|${!p}|${!g}|${!f}" ; done');
   assert.strictEqual(r.status, 0, r.stderr);
   const rows = r.stdout.trim().split('\n').map((l) => l.split('|'));
-  assert.deepStrictEqual(rows.map((x) => x[0]), ['owner', 'admin', 'editor', 'viewer']);
-  assert.deepStrictEqual(rows.map((x) => x[4]), ['Owner Test', 'Admin Test', 'Editor Test', 'Viewer Test'], 'the names the step pack\'s registry gives them');
+  assert.deepStrictEqual(rows.map((x) => x[0]), ['owner', 'admin', 'designer', 'developer']);
+  assert.deepStrictEqual(rows.map((x) => x[4]), ['Owner Test', 'Admin Test', 'Designer Test', 'Developer Test'], 'the names the step pack\'s registry gives them');
   for (const [name, mail, password, role] of rows) {
     assert.strictEqual(mail, `${name}@example.com`);
-    assert.strictEqual(role, name);
+    assert.strictEqual(role, ({ designer: 'editor', developer: 'viewer' } as Record<string, string>)[name] ?? name);
     assert.ok(password.length >= 10, 'a password every common password rule accepts');
   }
 });
@@ -97,8 +97,8 @@ test('the accounts are made with the backend\'s own tool, then their team and ro
   assert.deepStrictEqual(accounts.map((a) => [a.fullname, a.email, a.action]), [
     ['Owner Test', 'owner@example.com', undefined],
     ['Admin Test', 'admin@example.com', undefined],
-    ['Editor Test', 'editor@example.com', undefined],
-    ['Viewer Test', 'viewer@example.com', undefined],
+    ['Designer Test', 'designer@example.com', undefined],
+    ['Developer Test', 'developer@example.com', undefined],
   ]);
   assert.ok(accounts.every((a) => a.password === 'dD.123123ddd'));
   assert.match(recorded, /^ddev exec -s penpot-backend PENPOT_MAIN_VERSION=2\.19 python3 \/opt\/webship\/penpot-site\.py --password-stdin http:\/\/localhost:6060 props team$/m, 'the onboarding seen, then the team and its roles');
@@ -130,7 +130,7 @@ test('the default accounts are deleted, the workspace account kept', () => {
   assert.strictEqual(r.status, 0, r.stderr + r.stdout);
   const accounts = accountsOf(fs.readFileSync(log, 'utf8'));
   assert.deepStrictEqual(accounts.map((a) => [a.email, a.action]), [
-    ['owner@example.com', 'delete'], ['admin@example.com', 'delete'], ['editor@example.com', 'delete'], ['viewer@example.com', 'delete'],
+    ['owner@example.com', 'delete'], ['admin@example.com', 'delete'], ['designer@example.com', 'delete'], ['developer@example.com', 'delete'],
   ]);
   assert.ok(!accounts.some((a) => a.email === OWNER.account_mail), 'never the workspace account');
 });
@@ -196,7 +196,7 @@ test('the testing hook wires the step pack, the mail catcher, the managing accou
   assert.match(src, /mailUrl: process\.env\.MAIL_URL \|\| `\$\{\(process\.env\.LAUNCH_URL \|\| 'https:\/\/site1\.ddev\.site'\)/);
   assert.match(src, /manager: process\.env\.MANAGER \|\| 'owner',/);
   assert.match(src, /team: process\.env\.TEAM \|\| 'Design team',/);
-  for (const [handle, name] of [['owner', 'Owner Test'], ['admin', 'Admin Test'], ['editor', 'Editor Test'], ['viewer', 'Viewer Test']]) {
+  for (const [handle, name] of [['owner', 'Owner Test'], ['admin', 'Admin Test'], ['designer', 'Designer Test'], ['developer', 'Developer Test']]) {
     assert.ok(src.includes(`${handle}: { email: process.env.PENPOT_${handle.toUpperCase()}_EMAIL || '${handle}@example.com', password: process.env.PENPOT_${handle.toUpperCase()}_PASSWORD || 'dD.123123ddd', name: '${name}' },`), `the registry has ${handle}`);
   }
   assert.ok(!src.includes('owner1'), 'never the workspace account');

@@ -15,7 +15,7 @@ parser.add_argument('-i', '--install',
 parser.add_argument('-a', '--add-users',
                     action='store_true',
                     default=False,
-                    help='With --install, add the default accounts (owner, admin, editor, viewer) in the team "Design team": the ones the test scenarios log in as.')
+                    help='With --install, add the default accounts (owner, admin, designer, developer) in the team "Design team": the ones the test scenarios log in as.')
 parser.add_argument('-s', '--sample-content',
                     action='store_true',
                     default=False,
